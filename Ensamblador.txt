@@ -1,0 +1,45 @@
+# PROYECTO FINAL: Calculadora de MAXIMO 
+# Objetivo: A=50, B=80. Debe guardar 80.
+
+INIT:
+    ADDI $t1, $zero, 50      # Valor A
+    ADDI $t2, $zero, 80      # Valor B
+    
+    # NOPs para asegurar que se guarden A y B
+    ADD  $zero, $zero, $zero
+    ADD  $zero, $zero, $zero
+    ADD  $zero, $zero, $zero
+    ADD  $zero, $zero, $zero
+
+    # Comparar: ¿Es A < B? ($t1 < $t2) -> $t3 debería ser 1
+    SLT  $t3, $t1, $t2       
+    
+
+    ADD  $zero, $zero, $zero
+    ADD  $zero, $zero, $zero
+    ADD  $zero, $zero, $zero
+    ADD  $zero, $zero, $zero 
+    # ------------------------------------
+
+    # Si $t3 es 0 (Falso), saltar a GUARDAR_A.
+    # Como $t3 es 1 (Verdadero), no debería saltar.
+    BEQ  $t3, $zero, GUARDAR_A 
+    
+
+    # CASO CORRECTO (B es mayor):
+    SW   $t2, 0($zero)       # Guarda B (80)
+    
+    J    FIN                 # Saltam al final para no guardar A 
+    ADD  $zero, $zero, $zero 
+    ADD  $zero, $zero, $zero
+
+GUARDAR_A:
+    SW   $t1, 0($zero)       # Guarda A (50) - Solo si falló la comparación
+
+FIN:
+    ADD  $zero, $zero, $zero # Fin
+
+
+
+
+
